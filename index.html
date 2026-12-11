@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santa's Workshop Gift Finder — AI Sprouts Winter Hackathon</title>
+<meta name="description" content="Tell Santa who the gift is for and your budget — three arguing elves and Santa pick the perfect Christmas gift. Built for the AI Sprouts Winter Hackathon.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">🎄 AI Sprouts Winter Hackathon · Santa's Workshop</p>
+    <h1>Santa's Workshop<br><span>Gift Finder</span></h1>
+    <p class="tagline">Tell us who the gift is for and what you can spend. Three elves will argue over the options — and Santa makes the final call.</p>
+    <div class="hero-ctas">
+      <a class="btn primary big" href="#finder">🎁 Find a gift</a>
+      <button class="btn ghost big" id="trySampleBtn" type="button">✨ Try a sample: Maya, 16, loves music</button>
+    </div>
+    <div class="hero-stats">
+      <div><strong>80</strong><span>curated gifts</span></div>
+      <div><strong>17</strong><span>interest areas</span></div>
+      <div><strong>3</strong><span>arguing elves</span></div>
+      <div><strong>1</strong><span>final Santa pick</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ FINDER FORM ============ -->
+  <section class="card" id="finder">
+    <h2>Step 1 · Who is the gift for?</h2>
+    <form id="finderForm">
+      <div class="grid-2">
+        <label class="field">Their name <span class="optional">(optional)</span>
+          <input id="recipientName" type="text" placeholder="e.g. Maya" maxlength="30" autocomplete="off">
+        </label>
+        <label class="field">Relationship
+          <select id="relationship"></select>
+        </label>
+        <label class="field">Age group
+          <select id="age"></select>
+        </label>
+        <label class="field">Occasion
+          <select id="occasion">
+            <option>Christmas</option>
+            <option>Birthday</option>
+            <option>Secret Santa</option>
+            <option>Thank you</option>
+            <option>Just because</option>
+          </select>
+        </label>
+      </div>
+
+      <fieldset class="field">
+        <legend>What are they into? <span class="optional">Pick as many as you like</span></legend>
+        <div class="chips" id="interestChips"></div>
+      </fieldset>
+
+      <label class="field">Describe them in your own words <span class="optional">(optional — the finder reads keywords)</span>
+        <textarea id="freeText" rows="2" maxlength="200" placeholder="e.g. loves music and drawing, always losing her phone charger, hates mornings…"></textarea>
+      </label>
+
+      <label class="field">Budget: <output id="budgetValue" for="budget">$50</output>
+        <input id="budget" type="range" min="10" max="100" step="1" value="50">
+        <span class="range-labels"><span>$10</span><span id="budgetHint"></span><span>$100</span></span>
+      </label>
+
+      <label class="check">
+        <input type="checkbox" id="strictBudget" checked>
+        Strictly under budget (uncheck to allow a 10% stretch for a perfect match)
+      </label>
+
+      <button class="btn primary big full" type="submit">🎅 Ask the elves</button>
+    </form>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section id="resultsSection" hidden>
+    <div class="card">
+      <h2>Step 2 · Your gift ideas</h2>
+      <p id="resultSummary" class="summary"></p>
+      <div class="gift-grid" id="giftGrid"></div>
+    </div>
+
+    <div class="card debate-card">
+      <h2>Step 3 · The elf debate</h2>
+      <p class="muted">Three elves, three opinions. Each one champions a different gift — read the argument, then see who Santa sides with.</p>
+      <div id="debateBox"></div>
+      <button class="btn ghost" id="askAgainBtn" type="button">🔁 Ask the elves again</button>
+    </div>
+
+    <div class="card santa-card">
+      <div id="santaBox"></div>
+    </div>
+
+    <div class="card">
+      <h2>🎄 Your saved gift list</h2>
+      <p class="muted">Save gifts for several people, then copy the whole list when you go shopping.</p>
+      <div id="savedList"></div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="card how">
+    <h2>How the workshop thinks</h2>
+    <ol>
+      <li><strong>Match:</strong> every gift in the workshop is tagged by interest, age and relationship. Your picks score each gift — interests count most, then budget fit, age and relationship.</li>
+      <li><strong>Debate:</strong> the Practical Elf argues value, the Sentimental Elf argues meaning, the Chaotic Elf argues chaos. Each one picks a different top gift.</li>
+      <li><strong>Decide:</strong> Santa weighs the arguments and the score, and makes the final call — with a reason you can actually use.</li>
+    </ol>
+    <p class="muted small">No account, no tracking, no data leaves your browser. Saved gifts live in your browser's local storage only. Prices are typical US retail prices at time of building; check the store before you buy.</p>
+  </section>
+</main>
+
+<footer>
+  <button class="btn ghost small" id="snowToggle" type="button">❄️ Snow: on</button>
+  <p>Built for the <strong>AI Sprouts Winter Hackathon</strong> (Dec 13, 2026) · Santa's Workshop Gift Finder · Made with HTML, CSS &amp; vanilla JavaScript — no build step, no server, no tracking.</p>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="gifts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
